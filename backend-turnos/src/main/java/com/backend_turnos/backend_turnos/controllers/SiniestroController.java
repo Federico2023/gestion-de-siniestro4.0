@@ -53,5 +53,5 @@ public class SiniestroController {
     @GetMapping("/resueltos")
     public List<SiniestroDTO> resueltos() {
         return service.resueltos();
-    }
+    }/////
 }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- ChangeSet 1: crea la tabla de siniestros -->
+    <changeSet id="1" author="you">
+        <createTable tableName="siniestros">
+            <column name="codigo"       type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nombre"       type="VARCHAR(100)"/>
+            <column name="dni"          type="VARCHAR(20)"/>
+            <column name="localidad"    type="VARCHAR(100)"/>
+            <column name="sexo"         type="VARCHAR(1)"/>
+            <column name="codigo_postal" type="VARCHAR(10)"/>
+            <column name="patente"      type="VARCHAR(20)"/>
+            <column name="modelo_vehiculo" type="VARCHAR(100)"/>
+            <column name="anio_vehiculo"   type="INT"/>
+            <column name="descripcion"  type="TEXT"/>
+            <column name="estado"       type="VARCHAR(20)"/>
+            <column name="fecha"        type="DATE"/>
+            <column name="imagenes"     type="TEXT"/> <!-- JSON string -->
+        </createTable>
+    </changeSet>
+
+    <!-- ChangeSet 2: índice por estado para optimizar búsquedas -->
+    <changeSet id="2" author="you">
+        <createIndex indexName="idx_estado" tableName="siniestros">
+            <column name="estado"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

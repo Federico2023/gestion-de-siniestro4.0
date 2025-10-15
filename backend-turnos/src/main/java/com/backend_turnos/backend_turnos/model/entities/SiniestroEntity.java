@@ -1,12 +1,15 @@
 package com.backend_turnos.backend_turnos.model.entities;
 
-import com.backend_turnos.backend_turnos.utils.Estado;
+import com.backend_turnos.backend_turnos.enums.Estado;
 import javax.persistence.*;
 import java.time.LocalDate;
 import java.util.List;
 
 @Entity
 @Table(name = "siniestros")
+@Getter
+@Setter
+@Builder
 public class SiniestroEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,7 +33,7 @@ public class SiniestroEntity {
     @ElementCollection
     private List<String> imagenes;
 
-    // getters y setters
+    // getters y setters (se quitan al poner el @Getter y el  @Setter)
     public Long getCodigo() { return codigo; }
     public void setCodigo(Long c) { codigo = c; }
     public String getNombre() { return nombre; }

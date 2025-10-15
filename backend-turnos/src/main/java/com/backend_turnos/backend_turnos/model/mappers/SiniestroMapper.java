@@ -4,7 +4,16 @@ import com.backend_turnos.backend_turnos.model.dtos.SiniestroDTO;
 import com.backend_turnos.backend_turnos.model.entities.SiniestroEntity;
 
 public class SiniestroMapper {
-    public static SiniestroDTO toDto(SiniestroEntity e) {
+    public static SiniestroDTO toDto(SiniestroEntity entity) {
+
+        return SiniestroDTO.builder()
+                .codigo(entity.getCodigo())
+                .nombre(entity.getNombre())
+                .dni()
+                .localidad()
+                .build();
+
+        // todo lo de abajo se reemplaza con el builder
         SiniestroDTO d = new SiniestroDTO();
         d.codigo         = e.getCodigo();
         d.nombre         = e.getNombre();

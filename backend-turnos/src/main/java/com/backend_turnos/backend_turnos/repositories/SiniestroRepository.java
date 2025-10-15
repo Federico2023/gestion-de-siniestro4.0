@@ -1,7 +1,7 @@
 package com.backend_turnos.backend_turnos.repositories;
 
 import com.backend_turnos.backend_turnos.model.entities.SiniestroEntity;
-import com.backend_turnos.backend_turnos.utils.Estado;
+import com.backend_turnos.backend_turnos.enums.Estado;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDate;
 import java.util.List;

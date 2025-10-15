@@ -4,8 +4,8 @@ import com.backend_turnos.backend_turnos.model.dtos.SiniestroDTO;
 import com.backend_turnos.backend_turnos.model.entities.SiniestroEntity;
 import com.backend_turnos.backend_turnos.model.mappers.SiniestroMapper;
 import com.backend_turnos.backend_turnos.repositories.SiniestroRepository;
-import com.backend_turnos.backend_turnos.services.interfaces.SiniestroService;
-import com.backend_turnos.backend_turnos.utils.Estado;
+import com.backend_turnos.backend_turnos.services.interfaces.ClaimService;
+import com.backend_turnos.backend_turnos.enums.Estado;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class SiniestroServiceImpl implements SiniestroService {
+public class SiniestroServiceImpl implements ClaimService {
     @Autowired private SiniestroRepository repo;
 
     public List<SiniestroDTO> listar() {
